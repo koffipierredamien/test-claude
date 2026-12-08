@@ -15,7 +15,7 @@ def dur(p): return float(subprocess.run(['ffprobe','-v','error','-show_entries',
 # id, nom, fichier, début, fin (None = morceau entier)
 SEG=[('01','Mime-1_Seul-avec-Dieu-instrumental_23m10s-53m46s',4,'23:10','53:46'),
      ('02','Mime-2_Chorale-liturgique-du-Jubile_2m29s-2m44s',3,'2:29','2:44'),
-     ('03','Mime-3_Wouhooo-Jesus-a-gagne_1m15s-1m30s',8,'1:15','1:30'),
+     ('03','Mime-3_Wouhooo-Jesus-a-gagne_1m15s-1m30s',9,'1:15','1:30'),
      ('04','Danse-1_Iyo-ANHAF_0m16s-0m32s',1,'0:16','0:32'),
      ('05','Danse-2_Malumbi-Nzebi_5m09s-5m22s',2,'5:09','5:22'),
      ('06','Danse-3_Tsangue_1m00s-1m30s',5,'1:00','1:30'),
@@ -41,7 +41,7 @@ def export(src,base):
     run(['ffmpeg','-v','error','-y','-i',src,'-ar','44100','-c:a','libmp3lame','-b:a','320k',base+'.mp3'])
 def tail(d,hi,ho): return (f'afade=t=in:st=0:d={hi}:curve=qsin,afade=t=out:st={d-ho:.3f}:d={ho}:curve=qsin,'
                            f'adelay={int(PAD_IN*1000)}:all=1,apad=pad_dur={PAD_OUT}')
-if os.path.isdir(OUT): shutil.rmtree(OUT)
+shutil.rmtree(f'{OUT}/Audios-individuels',ignore_errors=True)
 for sid,name,*_ in SEG:
     n,d,hi,ho=norm[sid]; f=f'{B}/{sid}_final.wav'
     run(['ffmpeg','-v','error','-y','-i',n,'-af',tail(d,hi,ho),'-c:a','pcm_f32le',f])
