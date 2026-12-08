@@ -1,3 +1,5 @@
 audios-mariage/**/*.wav
 audios-mariage/*.wav
 Audios-Mariage-PRETS.zip
+audios-mariage/*.zip
+*.zip
