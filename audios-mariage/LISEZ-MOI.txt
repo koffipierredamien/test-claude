@@ -1,0 +1,21 @@
+AUDIOS MARIAGE – MIME & DANSE
+==============================
+Format : MP3 320 kbps (pour téléphone, clé USB, sono) + WAV 16 bits / 44,1 kHz (qualité maximale).
+Volume : tous les morceaux sont ramenés au même niveau sonore (-14 LUFS, crêtes max -1 dB),
+         pour qu'aucun passage ne soit plus fort ou plus faible qu'un autre pendant le spectacle.
+Marges : 1 s de silence au début, 2 s à la fin. Fondu d'entrée et de sortie progressifs.
+Enchaînements : fondu enchaîné de 1 s entre deux morceaux dans les montages.
+
+MIME_montage-complet (≈ 53 s)
+  1) Seul avec Dieu (instrumental)  23:10 -> 23:31 (fin de l'enregistrement fourni)
+  2) Chorale liturgique du Jubilé   2:29 -> 2:44 (15 s)
+  3) Wouhooo Jésus a gagné          0:15 -> 0:30 (15 s)
+
+DANSE_montage-complet (≈ 5 min 05)
+  4) Iyo – ANHAF                    0:16 -> 0:32
+  5) Malumbi Nzebi                  5:09 -> 5:22
+  6) Tsangue                        1:00 -> 1:30
+  7) Chorale la voix de Sinaï-Mboura 1:31 -> 2:00
+  8) Nzebi Bubwe – Vanessah B.      chanson complète (fin)
+
+Dossier Audios-individuels : chaque extrait seul, mêmes réglages.
