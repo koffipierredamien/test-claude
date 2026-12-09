@@ -1,23 +1,20 @@
-AUDIOS MARIAGE – MIME & DANSE (version 2, depuis les MP3 originaux)
-====================================================================
-Format : MP3 320 kbps, 44,1 kHz.
+AUDIO MARIAGE – PISTE UNIQUE (mime + danse enchaînés)
+======================================================
+Fichier principal : MARIAGE_piste-unique.mp3 (≈ 6 min 54 s, MP3 320 kbps)
 Volume : tous les extraits au même niveau sonore (-14 LUFS, crêtes max -1 dB).
-Marges : chaque extrait commence 2,5 s AVANT le minutage demandé (montée progressive du son)
-         et se termine 2,5 s APRÈS (descente progressive). Le passage demandé est donc entier, à plein volume.
-         + 0,5 s de silence au tout début et 1 s à la toute fin du fichier.
-Montages : les morceaux s'enchaînent en fondu de 2,5 s, réalisé dans ces marges
-           (aucun passage demandé n'est raccourci).
+Marges : chaque extrait démarre 2,5 s avant le minutage demandé (montée du son)
+         et finit 2,5 s après (descente). Le passage demandé est entier, à plein volume.
+Enchaînements : fondu de 2,5 s, fait dans ces marges.
 
-MIME_montage-complet (≈ 31 min 17 s)
-  1) Seul avec Dieu (instrumental)   23:10 -> 53:46
-  2) Chorale liturgique du Jubilé    2:29 -> 2:44
-  3) Wouhooo Jésus a gagné (Cité Royale ICC, version 2:34)  1:15 -> 1:30
+Repères dans la piste (moment où le passage demandé commence) :
+  0:03  1) Seul avec Dieu (instrumental)        23:10 -> 23:46
+  0:41  2) Chorale liturgique du Jubilé         2:29 -> 2:44
+  0:59  3) Wouhooo Jésus a gagné (Cité Royale)  1:15 -> 1:30
+  1:16  4) Iyo – ANHAF                           0:16 -> 0:32
+  1:35  5) Malumbi (Chorale de Mounana)         5:09 -> 5:22
+  1:50  6) Tsangue                              1:00 -> 1:30
+  2:23  7) Chorale la voix de Sinaï-Mboura      1:31 -> 2:00
+  2:54     Chorale la voix de Sinaï-Mboura      4:29 -> 4:46
+  3:14  8) Nzebi Bubwe – Vanessah B.            chanson complète (fin)
 
-DANSE_montage-complet (≈ 5 min 40 s)
-  4) Iyo – ANHAF                      0:16 -> 0:32
-  5) Malumbi (Chorale de Mounana)     5:09 -> 5:22
-  6) Tsangue                          1:00 -> 1:30
-  7) Chorale la voix de Sinaï-Mboura  1:31 -> 2:00 puis 4:29 -> 4:46
-  8) Nzebi Bubwe – Vanessah B.        chanson complète (fin)
-
-Dossier Audios-individuels : chaque extrait seul, mêmes réglages.
+Dossier Audios-individuels : chaque extrait seul (secours), mêmes réglages.

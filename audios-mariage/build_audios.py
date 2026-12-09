@@ -13,15 +13,15 @@ def lufs(p):
     return float(re.search(r'I:\s+(-?[\d.]+) LUFS',s).group(1)), float(re.search(r'Peak:\s+(-?[\d.]+) dBFS',s).group(1))
 def dur(p): return float(subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',p],capture_output=True,text=True).stdout)
 # id, nom, fichier, début, fin (None = morceau entier)
-SEG=[('01','Mime-1_Seul-avec-Dieu-instrumental_23m10s-53m46s',4,'23:10','53:46'),
-     ('02','Mime-2_Chorale-liturgique-du-Jubile_2m29s-2m44s',3,'2:29','2:44'),
-     ('03','Mime-3_Wouhooo-Jesus-a-gagne_1m15s-1m30s',9,'1:15','1:30'),
-     ('04','Danse-1_Iyo-ANHAF_0m16s-0m32s',1,'0:16','0:32'),
-     ('05','Danse-2_Malumbi-Nzebi_5m09s-5m22s',2,'5:09','5:22'),
-     ('06','Danse-3_Tsangue_1m00s-1m30s',5,'1:00','1:30'),
-     ('07a','Danse-4a_Chorale-Voix-de-Sinai-Mboura_1m31s-2m00s',6,'1:31','2:00'),
-     ('07b','Danse-4b_Chorale-Voix-de-Sinai-Mboura_4m29s-4m46s',6,'4:29','4:46'),
-     ('08','Danse-5_Nzebi-Bubwe-Vanessah-B_complet',7,None,None)]
+SEG=[('01','Seul-avec-Dieu-instrumental_23m10s-23m46s',4,'23:10','23:46'),
+     ('02','Chorale-liturgique-du-Jubile_2m29s-2m44s',3,'2:29','2:44'),
+     ('03','Wouhooo-Jesus-a-gagne_1m15s-1m30s',9,'1:15','1:30'),
+     ('04','Iyo-ANHAF_0m16s-0m32s',1,'0:16','0:32'),
+     ('05','Malumbi-Nzebi_5m09s-5m22s',2,'5:09','5:22'),
+     ('06','Tsangue_1m00s-1m30s',5,'1:00','1:30'),
+     ('07a','Chorale-Voix-de-Sinai-Mboura_1m31s-2m00s',6,'1:31','2:00'),
+     ('07b','Chorale-Voix-de-Sinai-Mboura_4m29s-4m46s',6,'4:29','4:46'),
+     ('08','Nzebi-Bubwe-Vanessah-B_complet',7,None,None)]
 os.makedirs(B,exist_ok=True); norm={}
 for sid,name,src,a,b in SEG:
     p=f'{W}/{src}.wav'
@@ -57,7 +57,9 @@ def medley(ids,out):
     m=f'{B}/{os.path.basename(out)}.wav'
     run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fl),'-map','[o]','-c:a','pcm_f32le',m])
     export(m,out); print(os.path.basename(out),f'{dur(out+".wav"):.1f}s',lufs(out+'.wav'))
-medley(['01','02','03'],f'{OUT}/MIME_montage-complet')
-medley(['04','05','06','07a','07b','08'],f'{OUT}/DANSE_montage-complet')
+for old in ('MIME_montage-complet','DANSE_montage-complet'):
+    for ext in ('.wav','.mp3'):
+        if os.path.exists(f'{OUT}/{old}{ext}'): os.remove(f'{OUT}/{old}{ext}')
+medley(['01','02','03','04','05','06','07a','07b','08'],f'{OUT}/MARIAGE_piste-unique')
 for f in sorted(os.listdir(f'{OUT}/Audios-individuels')):
     if f.endswith('.wav'): print(f, f'{dur(OUT+"/Audios-individuels/"+f):.1f}s', lufs(f'{OUT}/Audios-individuels/{f}'))
