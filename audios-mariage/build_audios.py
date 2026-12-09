@@ -2,7 +2,7 @@ import subprocess, re, os, shutil
 W='/tmp/claude-0/s/902224126889/scratchpad/wav2'
 B='/tmp/claude-0/s/902224126889/scratchpad/build2'
 OUT='/home/user/test-claude/audios-mariage'
-TARGET=-14.0; H=2.5           # marge musicale avant/après chaque extrait (s)
+TARGET=-14.0; H=3.0           # marge musicale avant/après chaque extrait (s)
 PAD_IN=0.5; PAD_OUT=1.0       # silence au tout début / à la toute fin du fichier
 def run(a): subprocess.run(a,check=True)
 def t(s):
@@ -26,7 +26,7 @@ os.makedirs(B,exist_ok=True); norm={}
 for sid,name,src,a,b in SEG:
     p=f'{W}/{src}.wav'
     if a is None:  # morceau entier : on retire juste le silence numérique
-        s,e,hi,ho=0.10,min(dur(p),219.3),0.3,2.5
+        s,e,hi,ho=0.10,min(dur(p),219.3),0.3,3.0
     else:
         s,e=t(a)-H,t(b)+H; hi=ho=H
     cut=f'{B}/{sid}_cut.wav'
@@ -39,21 +39,27 @@ def export(src,base):
     os.makedirs(os.path.dirname(base),exist_ok=True)
     run(['ffmpeg','-v','error','-y','-i',src,'-af','aresample=44100:dither_method=triangular','-c:a','pcm_s16le',base+'.wav'])
     run(['ffmpeg','-v','error','-y','-i',src,'-ar','44100','-c:a','libmp3lame','-b:a','320k',base+'.mp3'])
-def tail(d,hi,ho): return (f'afade=t=in:st=0:d={hi}:curve=qsin,afade=t=out:st={d-ho:.3f}:d={ho}:curve=qsin,'
+def tail(d,hi,ho): return (f'afade=t=in:st=0:d={hi}:curve=hsin,afade=t=out:st={d-ho:.3f}:d={ho}:curve=hsin,'
                            f'adelay={int(PAD_IN*1000)}:all=1,apad=pad_dur={PAD_OUT}')
 shutil.rmtree(f'{OUT}/Audios-individuels',ignore_errors=True)
 for sid,name,*_ in SEG:
     n,d,hi,ho=norm[sid]; f=f'{B}/{sid}_final.wav'
     run(['ffmpeg','-v','error','-y','-i',n,'-af',tail(d,hi,ho),'-c:a','pcm_f32le',f])
     export(f,f'{OUT}/Audios-individuels/{sid}_{name}')
+OV=1.5  # chevauchement entre deux morceaux : A finit de s'éteindre pendant que B monte doucement
 def medley(ids,out):
-    ins=[];fl=[];prev='[0:a]'
-    for sid in ids: ins+=['-i',norm[sid][0]]
-    total=norm[ids[0]][1]
-    for i in range(1,len(ids)):
-        xf=min(norm[ids[i-1]][3],norm[ids[i]][2])  # le fondu se fait dans les marges
-        fl.append(f'{prev}[{i}:a]acrossfade=d={xf}:c1=qsin:c2=qsin[x{i}]'); prev=f'[x{i}]'; total+=norm[ids[i]][1]-xf
-    fl.append(f'{prev}{tail(total,norm[ids[0]][2],norm[ids[-1]][3])}[o]')
+    # chaque morceau garde sa montée / descente en S (hsin) de 3 s ; on les superpose
+    # seulement sur la fin des fondus, sans jamais avoir deux musiques fortes en même temps.
+    ins=[];fl=[];pos=PAD_IN;labels=[]
+    for k,sid in enumerate(ids):
+        n,d,hi,ho=norm[sid]
+        if k:
+            pd,po=norm[ids[k-1]][1],norm[ids[k-1]][3]
+            pos+=pd-(OV if hi>=1 else 1.0)
+        ins+=['-i',n]
+        fl.append(f'[{k}:a]afade=t=in:st=0:d={hi}:curve=hsin,afade=t=out:st={d-ho:.3f}:d={ho}:curve=hsin,adelay={int(round(pos*1000))}:all=1[s{k}]')
+        labels.append(f'[s{k}]'); print(f'  {sid} placé à {pos:.2f}s, passage demandé à {pos+(hi if hi>=1 else 0):.2f}s')
+    fl.append(''.join(labels)+f'amix=inputs={len(ids)}:normalize=0:duration=longest,alimiter=limit=0.891:attack=5:release=80:level=false,apad=pad_dur={PAD_OUT}[o]')
     m=f'{B}/{os.path.basename(out)}.wav'
     run(['ffmpeg','-v','error','-y',*ins,'-filter_complex',';'.join(fl),'-map','[o]','-c:a','pcm_f32le',m])
     export(m,out); print(os.path.basename(out),f'{dur(out+".wav"):.1f}s',lufs(out+'.wav'))
